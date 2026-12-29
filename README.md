@@ -136,11 +136,11 @@ For every k ≥ 0, [NumberRosette396.witnesses](proof/Rosette396.lean#L26) produ
 
 The [H1 smoothness law](docs/H1.pdf) supplies the distribution of integers with restricted prime factors. The [H2 carry transfer](proof/Guide.pdf) turns that information into a successful block. H2 uses Number Rosettes and Mathlib alone. The complete proof still uses external analytic machinery for H1. The [independent research projects](independent/) document exactly where that gap remains.
 
-### How much shorter could the proof become?
+### What got shorter?
 
-The [carry transfer](proof/RosetteExcess.lean) is 3,760 lines, the [standalone H1 investigation through the endpoint reduction](independent/fixed/ShiftOne.lean) is 5,549, and the [final application](proof/Rosette396.lean) is 44. That adds up to 9,353 lines, roughly 91.6% below a 112,000-line baseline for Elias’s source. **Those files do not yet form a standalone proof.** The [fixed-cutoff reduction](independent/fixed/ShiftOne.lean#L5528) shows that one positive dilation of each fixed offset set at every required depth would suffice. The application still imports the analytic H1 development, and the cost of replacing it is unknown. The [complete source tree](docs/efficiency.md) currently totals 706,575 Lean lines.
+I used Number Rosettes to separate the lowest digit from the higher carries in [one submitted proof step](https://github.com/lefttosolve2/open-math-agents/pull/400812). With the same statement and imports, the [Left to Solve counter](https://github.com/lefttosolve2/open-math-agents/blob/7e862bfde694e03813c379030b984d981eda6aa3/tools/prooflen.py) measured 1,647 characters against the original 3,153. That’s **47.76% fewer counted characters for that step**.
 
-Using Rosettes to separate the lowest digit from the higher carries let me shorten [one submitted carry step](https://github.com/lefttosolve2/open-math-agents/pull/400812) from 3,153 to 1,647 counted characters, **a 47.76% reduction**. The separate private H2 implementation measured **16.87% shorter** on the same proposed transfer target. Both figures measure proof length. [The comparison](docs/efficiency.md) explains what was counted and why neither percentage applies to the full theorem or its runtime.
+The [standalone carry transfer](proof/RosetteExcess.lean) is 3,760 lines of Lean. The complete proof still depends on the analytic H1 development. The [fixed-cutoff reduction](independent/fixed/ShiftOne.lean#L5528) identifies a sufficient estimate for replacing it. Until we prove that estimate and build the result, we don’t know how long a Mathlib-only solution would be. [Proof sizes and counting methods](docs/efficiency.md)
 
 ## Proof status
 
