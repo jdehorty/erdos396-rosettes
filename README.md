@@ -1,8 +1,19 @@
-# Erdős 396 through Number Rosettes
+<h1 align="center">
+  <a href="https://rosettes.app/"><img src="docs/erdos-396.png" width="100%" alt="Number Rosettes · Erdős 396 · A formal proof in Lean 4. The Rosette of 396 has six groups of 66 dots."></a>
+</h1>
 
-A Number Rosette implementation of [Erdős Problem #396](https://www.erdosproblems.com/396) in Lean 4, by Justin Dehorty with OpenAI Codex.
+<p align="center">
+  A Number Rosette implementation of <a href="https://www.erdosproblems.com/396">Erdős Problem #396</a> in Lean 4<br>
+  <sub>Justin Dehorty · AI-assisted formalization with OpenAI Codex</sub>
+</p>
 
-[Explore Number Rosettes](https://rosettes.app/) · [Read the proof](proof/Rosette396.lean) · [See what remains open](docs/descriptor.md) · [Compare proof lengths](docs/efficiency.md)
+<p align="center">
+  <a href="https://rosettes.app/"><strong>Explore Rosettes</strong></a> &nbsp;·&nbsp;
+  <a href="proof/Rosette396.lean"><strong>Read the proof</strong></a> &nbsp;·&nbsp;
+  <a href="docs/descriptor.md"><strong>Open questions</strong></a> &nbsp;·&nbsp;
+  <a href="docs/efficiency.md"><strong>Proof sizes</strong></a> &nbsp;·&nbsp;
+  <a href="#reproduce-the-work"><strong>Reproduce</strong></a>
+</p>
 
 ## Why I invented Number Rosettes
 
@@ -20,13 +31,15 @@ What if I put one dot in the center and let the remaining dots tell me about the
 
 For 53, that leaves 52 dots in four groups of 13. For 59, it leaves 58 in two groups of 29. For 61, it leaves 60 in six groups of 10. Apply the same rules inside each group and the numbers start to look very different. Each picture still contains exactly as many dots as the integer it represents.
 
+The banner uses the same rule. Its 396 dots form six groups of 66. Look inside each group and you’ll find six smaller groups of 11.
+
 That was the idea behind [Number Rosettes](https://rosettes.app/), the numeral system I developed in November 2026 around the internal symmetries of integers.
 
 ## From mathematical eye candy to proof
 
 What surprised me was how useful the same representation became when I started doing AI-assisted mathematics. A picture gives me a way to ask a question. Lean makes me say precisely what survives a rotation, what gets counted twice, and what I can actually prove.
 
-By December 29, 2026, I had more than 40 [merged contributions](https://github.com/lefttosolve2/open-math-agents/pulls?q=is%3Apr+is%3Amerged+author%3Ajdehorty) across proofs, reductions and formalizations on [Left to Solve](https://lefttosolve.com/a/jdehorty). One of my favorites was [Will Jagy’s 2014 conjecture](https://mathoverflow.net/questions/185469) about which integers a quadratic form plus a cubic can represent. The last piece I worked on was the construction. Could we represent **every** integer outside the predicted Lucas-number exceptions? My [merged proof](https://github.com/lefttosolve2/open-math-agents/pull/385524) builds on the earlier obstruction and reduction work. [Left to Solve](https://lefttosolve.com/p/mo-185469) rated the problem 88/100 and accepted the Lean proof. Community review of the formal statement was still pending at that date.
+By December 29, 2026, I had more than 40 [merged contributions](https://github.com/lefttosolve2/open-math-agents/pulls?q=is%3Apr+is%3Amerged+author%3Ajdehorty) across proofs, reductions and formalizations on [Left to Solve](https://lefttosolve.com/a/jdehorty). One of my favorites was [Will Jagy’s 2014 conjecture](https://mathoverflow.net/questions/185469) about which integers a quadratic form plus a cubic can represent. I worked on the final missing direction, the construction. Could we represent **every** integer outside the predicted Lucas-number exceptions? My [merged proof](https://github.com/lefttosolve2/open-math-agents/pull/385524) builds on the earlier obstruction and reduction work. [Left to Solve](https://lefttosolve.com/p/mo-185469) rated the problem 88/100 and accepted the Lean proof. Community review of the formal statement was still pending at that date.
 
 I also used Rosettes to formalize known density results for [Pell numbers](https://github.com/lefttosolve2/open-math-agents/pull/340848) and the [3-Fibonacci sequence](https://github.com/lefttosolve2/open-math-agents/pull/344733). In the Pell problem, I could replace two moving points with one measurement of their relative position. A zero occurs when the points meet.
 
@@ -36,13 +49,20 @@ I also used Rosettes to formalize known density results for [Pell numbers](https
 
 Write **B(n) = C(2n,n)**, the middle entry of row 2n in Pascal’s triangle. A **governor** is a positive integer m that divides B(m). A **witness** is an endpoint n where the product of the entire block divides B(n).
 
-Take 30,590, 30,591 and 30,592. All three are governors. Here is the line of the prime ledger that kills the triple.
+Every number in these two rows is a governor. The first row also passes the product test. The second misses by exactly one factor of two.
 
-| Copies of 2 in 30,590 | In 30,591 | In 30,592 | Product needs | B(30,592) supplies |
-|---:|---:|---:|---:|---:|
-| 1 | 0 | 7 | **8** | **7** |
+![Number Rosettes of two consecutive triples. The run ending at 2,480 needs and supplies five twos. The run ending at 30,592 needs eight and supplies seven.](docs/governor-runs.png)
 
-The last number is `111011110000000` in binary. Its seven trailing zeros account for the seven twos it contributes to the product. Its seven ones count the carries when we double it, which tells us how many twos the central binomial coefficient supplies. The extra two from 30,590 breaks the tie.
+*Each Rosette contains exactly the number of dots printed below it. I scaled the pictures individually to make the internal structure visible. [Check the arithmetic](scripts/check_examples.py).*
+
+Here’s the entry for 2 in each prime ledger.
+
+| Run | Twos in the three terms | Product needs | Endpoint supplies | Result |
+|:---|:---:|---:|---:|:---|
+| 2,478–2,480 | 1 + 0 + 4 | 5 | 5 | Pass |
+| 30,590–30,592 | 1 + 0 + 7 | 8 | 7 | Short by one |
+
+The second endpoint, 30,592, is `111011110000000` in binary. Its seven trailing zeros account for the seven twos it contributes to the product. Its seven ones count the carries when we double it, which tells us how many twos the central binomial coefficient supplies. The extra two from 30,590 breaks the tie.
 
 For any prime p, the proof puts n at its residue on each circle of size pʲ. A carry occurs exactly when doubling that position crosses the end of the circle. Counting those crossings gives the supply side of the ledger. The geometry also tells us how the readings move together when we change the endpoint.
 
@@ -79,6 +99,7 @@ Run the offline integrity audit from the repository root with Python 3.11 or lat
 
 ```sh
 python3 scripts/audit.py
+python3 scripts/check_examples.py
 ```
 
 To build the theorem and replay its two final modules against their imports, run the supplied script in a working copy. The script fetches dependencies if needed.
@@ -107,4 +128,4 @@ The [application log](proof/checks/application.log) reports only propext, Classi
 
 ## Credit and scope
 
-Number Rosettes are Justin Dehorty’s construction. OpenAI Codex assisted with proof development and formalization. Elias supplied an earlier solution of [Erdős 396](https://www.erdosproblems.com/396). [Tianyue Dai](https://github.com/Timony2008/erdos-727/blob/a5c2dfbca4469cabffe22538d72760ff7800abdf/lean/Inputs727.lean#L65-L76) extracted governor runs from Elias’s work. The joint witness does not establish first-solve priority. See [H1 sources and notices](proof/H1-Sources.md) and [H2 provenance](proof/README.md). Keep the third-party notices with the code. This private archive makes no publication or venue acceptance claim.
+The banner and run comparison use the [Number Rosettes](https://rosettes.app/) layout engine by Justin Dehorty, revision <code>b870e5e5ae1d</code>, with Bodoni Moda and IBM Plex typography. The fine circles and spokes in the banner are construction guides. OpenAI Codex assisted with proof development and formalization. Elias supplied an earlier solution of [Erdős 396](https://www.erdosproblems.com/396). [Tianyue Dai](https://github.com/Timony2008/erdos-727/blob/a5c2dfbca4469cabffe22538d72760ff7800abdf/lean/Inputs727.lean#L65-L76) extracted governor runs from Elias’s work. The joint witness does not establish first-solve priority. See [H1 sources and notices](proof/H1-Sources.md) and [H2 provenance](proof/README.md). Keep the third-party notices with the code. This private archive makes no publication or venue acceptance claim.

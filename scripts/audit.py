@@ -65,8 +65,11 @@ for name in ['application','']:
     require('REPLAY_OK' in log.read_text(),log)
 for page in [root/'README.md', *sorted((root/'docs').glob('*.md'))]:
     if not page.exists(): continue
-    for target in re.findall(r'\]\(([^)]+)\)',page.read_text()):
-        if '://' in target: continue
+    body = page.read_text()
+    targets = re.findall(r'\]\(([^)]+)\)', body)
+    targets += re.findall(r'(?:src|href)="([^"]+)"', body)
+    for target in targets:
+        if '://' in target or target.startswith('#'): continue
         base, _, loc=target.partition('#')
         path=page.parent/base
         require(path.is_file() or (base.endswith("/") and path.is_dir()),path)
