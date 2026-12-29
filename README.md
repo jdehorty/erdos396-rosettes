@@ -1,19 +1,104 @@
 <h1 align="center">
-  <a href="https://rosettes.app/"><img src="docs/erdos-396.png" width="100%" alt="Number Rosettes · Erdős 396 · A formal proof in Lean 4. The Rosette of 396 has six groups of 66 dots."></a>
+  <a href="https://rosettes.app/"><img src="docs/erdos-396.png" width="100%" alt="Beyond Erdős 396 · Number Rosettes · A formal proof in Lean 4. The Rosette of 396 has six groups of 66 dots."></a>
 </h1>
 
 <p align="center">
-  A Number Rosette implementation of <a href="https://www.erdosproblems.com/396">Erdős Problem #396</a> in Lean 4<br>
+  <strong>Beyond Erdős 396</strong> · Governor runs, Fibonacci failures and a Lean 4 proof<br>
   <sub>Justin Dehorty · AI-assisted formalization with OpenAI Codex</sub>
 </p>
 
 <p align="center">
   <a href="https://rosettes.app/"><strong>Explore Rosettes</strong></a> &nbsp;·&nbsp;
   <a href="proof/Rosette396.lean"><strong>Read the proof</strong></a> &nbsp;·&nbsp;
+  <a href="#the-first-100-trillion-integers"><strong>Survey</strong></a> &nbsp;·&nbsp;
   <a href="docs/descriptor.md"><strong>Open questions</strong></a> &nbsp;·&nbsp;
   <a href="docs/efficiency.md"><strong>Proof sizes</strong></a> &nbsp;·&nbsp;
   <a href="#reproduce-the-work"><strong>Reproduce</strong></a>
 </p>
+
+[Erdős Problem #396](https://www.erdosproblems.com/396) was recently resolved by [Elias](https://conjectures.io/results/ffdec10d-9647-4cb7-a69b-ace4ac5032b5) ([proof summary](https://erdosproblems.ai/wiki/library/factorials_binomials/elias_2026_erdos_problem_396)). The part that caught my attention was how Elias produced arbitrarily long runs of consecutive governors and controlled the endpoint at the small primes. That was the missing step in my own approach.
+
+I’ve been working on a Lean 4 proof through [Number Rosettes](https://rosettes.app/), a numeral system I invented while trying to understand the internal structure of those runs. The [complete proof](proof/Rosette396.lean) uses an analytic smoothness theorem. I’ve formalized the [carry transfer](proof/RosetteExcess.lean#L3744) using Mathlib alone. The [remaining challenge](docs/descriptor.md) is to do the same for smoothness at prescribed offsets. The averaged result allows a small set of exceptions, and that set could still include the pair $n,n+1$ at every scale.
+
+With existence settled, two questions from my experiments still fascinate me. **How often do these runs continue? And why does the Fibonacci sequence appear when they fail?**
+
+## The first 100 trillion integers
+
+Write $B(n)=\binom{2n}{n}$, the middle entry of row $2n$ in Pascal’s triangle. A **governor** is a positive integer $m$ that divides $B(m)$. A **$k$-witness** is an endpoint $n>k$ for which the whole product $n(n-1)\cdots(n-k)$ divides $B(n)$. So the first row of the table, $k=1$, concerns pairs.
+
+I spent roughly six months of compute surveying the first **100 trillion integers** with variations of the search algorithm I used for [OEIS A375077](https://oeis.org/A375077). I found about **12.27 trillion governors**, an empirical density of 0.1227.
+
+The two columns I kept coming back to were $q_{k+1}$ and $e_k$. The first asks how often a governor window of length $k+1$ extends by one governor. The second measures how the number of verified witnesses changes when we require one more term.
+
+| $k$ | $WT_k$ | $q_{k+1}$ | $e_k$ | $e_k/q_{k+1}$ | Failures | 95% bar on $e_k$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1.46T | 0.1174 | 0.1174 | 1.000 | 0 | <0.0001 |
+| 2 | 171.4B | 0.1160 | 0.1159 | 0.999 | 6.74M | <0.0001 |
+| 3 | 19.87B | 0.1152 | 0.1150 | 0.999 | 17.44M | <0.0001 |
+| 4 | 2.29B | 0.1138 | 0.1137 | 0.999 | 4.33M | <0.0001 |
+| 5 | 259.8M | 0.1140 | 0.1136 | 0.997 | 777.4K | <0.0001 |
+| 6 | 29.52M | 0.1126 | 0.1121 | 0.996 | 185.3K | ± 0.0001 |
+| 7 | 3.31M | 0.1123 | 0.1119 | 0.996 | 35.1K | ± 0.0003 |
+| 8 | 370.2K | 0.1104 | 0.1091 | 0.989 | 5,325 | ± 0.0010 |
+| 9 | 40.4K | 0.1077 | 0.1063 | 0.986 | 1,041 | ± 0.0030 |
+| 10 | 4,294 | 0.0958 | 0.0948 | 0.989 | ≥ 172 | ± 0.0088 |
+
+$WT_k$ counts verified witnesses inside governor runs, and $e_k=WT_{k+1}/WT_k$. Failures are the length-$(k+1)$ governor windows that fail the product test. K, M, B and T mean thousand, million, billion and trillion. The 95% bars describe binomial precision. The scan enumerated overlapping windows, so the observations are dependent.
+
+The deeper counts were $WT_{11}=407$, $WT_{12}=41$ and $WT_{13}=4$. The histogram grouped runs of length 14 and above, so 172 is a lower bound in the final row. Rejoining the chunks restored about 1.39 million pairs without changing any rounded figure in the table.
+
+The **zero** in the first row is exact. Every pair of consecutive governors passes the two-term product test. Add a third term and the first failures appear.
+
+## The geometric law is open
+
+From 1.46 trillion pairs down to about 40,400 ten-term witnesses, the two rates stay remarkably close. Through $k=9$, their ratio never falls below 0.986. But the two rates in the first row are conditional on already having a pair. If we start with a single governor, its observed continuation rate is 0.1191, slightly below the overall governor density of 0.1227.
+
+Let $Q_L(N)$ count length-$L$ governor windows ending at or before $N$. Write $c_1\approx 0.1142$ for the limiting one-governor density. My conjecture is that for every fixed $L\ge 1$,
+
+$$
+Q_L(N)\sim c_1^L N
+\qquad\text{and}\qquad
+\frac{Q_{L+1}(N)}{Q_L(N)}\longrightarrow c_1.
+$$
+
+Even the first joint case, $L=2$, remains open in this work. Knowing that every governor pair passes the product test doesn’t tell us how often two governors occur next to each other.
+
+## Fibonacci and the golden ratio hidden in the failures
+
+Every number in these two rows is a governor. The first row also passes the product test. The second misses by exactly one factor of two.
+
+![Number Rosettes of two consecutive triples. The run ending at 2,480 needs and supplies five twos. The run ending at 30,592 needs eight and supplies seven.](docs/governor-runs.png)
+
+*Each Rosette contains exactly the number of dots printed below it. I scaled the pictures individually to make the internal structure visible. [Check the arithmetic](scripts/check_examples.py).*
+
+Here’s the entry for 2 in each prime ledger.
+
+| Run | Twos in the three terms | Product needs | Endpoint supplies | Result |
+|:---|:---:|---:|---:|:---|
+| 2,478–2,480 | 1 + 0 + 4 | 5 | 5 | Pass |
+| 30,590–30,592 | 1 + 0 + 7 | 8 | 7 | Short by one |
+
+The second endpoint, 30,592, is `111011110000000` in binary. Its seven trailing zeros account for the seven twos it contributes to the product. Its seven ones count the carries when we double it, which tells us how many twos the central binomial coefficient supplies. The extra two from 30,590 breaks the tie.
+
+At the prime 2, the most vulnerable endpoints have as many binary ones as trailing zeros. Think of building such a number one bit at a time. A zero costs one place. A one costs two because it needs a matching trailing zero. Splitting the possibilities by their first bit gives the Fibonacci recurrence. Below $2^H$, exactly $F_{H-1}-1$ endpoints above 2 pass this binary failure screen for $H\ge 2$. The odd primes still have to be checked.
+
+Now take **one** run of governors, as long as you like. Let $M(L)$ be the maximum number of overlapping length-$L$ windows that can fail within any such run. My separate Lean work gives a bound independent of the run’s length and location.
+
+- At most one triple can fail. Four governors always contain a successful triple.
+- Six governors guarantee a four-term witness. Across an entire run at most five four-term windows can fail.
+- At length 18, at most 10,136 windows can fail. A run of 10,154 governors contains 10,137 windows, so at least one succeeds.
+
+The combined contribution from odd primes grows at most on the scale of $(8/5)^L$. The binary count gives the larger exponential rate,
+
+$$
+\limsup_{L\to\infty}M(L)^{1/L}\leq\varphi=\frac{1+\sqrt5}{2}.
+$$
+
+**Does the bound reach the golden ratio?** Equality holds exactly when, for every $\varepsilon>0$ and arbitrarily large $h$, some run of at least $2^h$ governors contains an integer $m$ whose binary one-count satisfies $h\le s_2(m)\le(1+\varepsilon)h$.
+
+What surprised me most is that a set of density zero can decide the answer. Removing every $m$ with $3s_2(m)\le4v_2(m)$, where $v_2(m)$ counts trailing zeros, preserves each fixed-length limiting frequency whenever it exists but pushes the worst-case growth rate strictly below $\varphi$. Even a proof of the geometric law would leave this question open.
+
+*The survey and extremal results above are research context. The Lean packages in this repository cover the existence proof and the independent smoothness investigation.*
 
 ## Why I invented Number Rosettes
 
@@ -43,36 +128,19 @@ By December 29, 2026, I had more than 40 [merged contributions](https://github.c
 
 I also used Rosettes to formalize known density results for [Pell numbers](https://github.com/lefttosolve2/open-math-agents/pull/340848) and the [3-Fibonacci sequence](https://github.com/lefttosolve2/open-math-agents/pull/344733). In the Pell problem, I could replace two moving points with one measurement of their relative position. A zero occurs when the points meet.
 
-## Back to the run that missed by one
-
-[Elias settled the existence question](https://conjectures.io/results/ffdec10d-9647-4cb7-a69b-ace4ac5032b5). The question that led me to invent Rosettes still interested me. What distinguishes a run of governors from a successful witness?
-
-Write **B(n) = C(2n,n)**, the middle entry of row 2n in Pascal’s triangle. A **governor** is a positive integer m that divides B(m). A **witness** is an endpoint n where the product of the entire block divides B(n).
-
-Every number in these two rows is a governor. The first row also passes the product test. The second misses by exactly one factor of two.
-
-![Number Rosettes of two consecutive triples. The run ending at 2,480 needs and supplies five twos. The run ending at 30,592 needs eight and supplies seven.](docs/governor-runs.png)
-
-*Each Rosette contains exactly the number of dots printed below it. I scaled the pictures individually to make the internal structure visible. [Check the arithmetic](scripts/check_examples.py).*
-
-Here’s the entry for 2 in each prime ledger.
-
-| Run | Twos in the three terms | Product needs | Endpoint supplies | Result |
-|:---|:---:|---:|---:|:---|
-| 2,478–2,480 | 1 + 0 + 4 | 5 | 5 | Pass |
-| 30,590–30,592 | 1 + 0 + 7 | 8 | 7 | Short by one |
-
-The second endpoint, 30,592, is `111011110000000` in binary. Its seven trailing zeros account for the seven twos it contributes to the product. Its seven ones count the carries when we double it, which tells us how many twos the central binomial coefficient supplies. The extra two from 30,590 breaks the tie.
-
 For any prime p, the proof puts n at its residue on each circle of size pʲ. A carry occurs exactly when doubling that position crosses the end of the circle. Counting those crossings gives the supply side of the ledger. The geometry also tells us how the readings move together when we change the endpoint.
-
-That change of perspective let me shorten [one submitted carry step](https://github.com/lefttosolve2/open-math-agents/pull/400812) from 3,153 to 1,647 counted characters, **a 47.76% reduction**. The separate private H2 implementation measured **16.87% shorter** on the same proposed transfer target. Both figures measure proof length. [The comparison](docs/efficiency.md) explains what was counted and why neither percentage applies to the full theorem or its runtime.
 
 ## What this repository proves
 
 For every k ≥ 0, [NumberRosette396.witnesses](proof/Rosette396.lean#L26) produces an n > k where the entire product n(n−1)…(n−k) divides B(n) and every term n−i divides its own B(n−i).
 
 The [H1 smoothness law](docs/H1.pdf) supplies the distribution of integers with restricted prime factors. The [H2 carry transfer](proof/Guide.pdf) turns that information into a successful block. H2 uses Number Rosettes and Mathlib alone. The complete proof still uses external analytic machinery for H1. The [independent research projects](independent/) document exactly where that gap remains.
+
+### How much shorter could the proof become?
+
+The [carry transfer](proof/RosetteExcess.lean) is 3,760 lines, the [standalone H1 investigation through the endpoint reduction](independent/fixed/ShiftOne.lean) is 5,549, and the [final application](proof/Rosette396.lean) is 44. That adds up to 9,353 lines, roughly 91.6% below a 112,000-line baseline for Elias’s source. **Those files do not yet form a standalone proof.** The [fixed-cutoff reduction](independent/fixed/ShiftOne.lean#L5528) shows that one positive dilation of each fixed offset set at every required depth would suffice. The application still imports the analytic H1 development, and the cost of replacing it is unknown. The [complete source tree](docs/efficiency.md) currently totals 706,575 Lean lines.
+
+Using Rosettes to separate the lowest digit from the higher carries let me shorten [one submitted carry step](https://github.com/lefttosolve2/open-math-agents/pull/400812) from 3,153 to 1,647 counted characters, **a 47.76% reduction**. The separate private H2 implementation measured **16.87% shorter** on the same proposed transfer target. Both figures measure proof length. [The comparison](docs/efficiency.md) explains what was counted and why neither percentage applies to the full theorem or its runtime.
 
 ## Proof status
 
