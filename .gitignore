@@ -1,8 +1,65 @@
+# Lake workspaces and Lean build products at any project depth.
+# Keep lean-toolchain, lakefile.toml and lake-manifest.json under version control.
 .lake/
+lake-packages/
 *.olean
 *.olean.*
 *.ilean
+*.ilean.*
 *.ir
+*.ir.*
+*.trace
+*.c.o
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.profraw
+*.profdata
+
+# Local replays. Original checks/, verify/ and all recorded logs stay tracked.
+new-checks/
+new-*.log
+*.stderr
+*.ndjson.zst
+/scratch/
+/tmp/
+/build/
+/dist/
+
+# Python audit and experiment tooling.
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Paper builds. Keep PDFs, diagrams, source and verification records.
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.blg
+*.toc
+*.latex.log
+
+# Local settings and credentials.
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
 .DS_Store
+._*
+Thumbs.db

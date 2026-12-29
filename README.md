@@ -1,17 +1,58 @@
 # Erdős 396 through Number Rosettes
 
-Private research archive · Justin Dehorty · 29 December 2026
+A Number Rosette implementation of [Erdős Problem #396](https://www.erdosproblems.com/396) in Lean 4, by Justin Dehorty with OpenAI Codex.
 
-**The existence theorem is proved in Lean.** The remaining research question is whether Number Rosettes and Mathlib alone can supply the exact smoothness law H1. The carry transfer H2 already meets that standard.
+[Explore Number Rosettes](https://rosettes.app/) · [Read the proof](proof/Rosette396.lean) · [See what remains open](docs/descriptor.md) · [Compare proof lengths](docs/efficiency.md)
 
-[Complete Lean proof](proof/Rosette396.lean) · [H1 guide](docs/H1.pdf) · [H2 guide](proof/Guide.pdf) · [Full Rosette descriptor](docs/descriptor.md) · [Proof sizes and comparisons](docs/efficiency.md)
+## Why I invented Number Rosettes
 
-Write B(n) = C(2n,n). A governor is a positive m dividing B(m). The theorem [NumberRosette396.witnesses](proof/Rosette396.lean#L26) says that for every k ≥ 0 there is an n > k for which both statements hold.
+I wanted to understand what was happening inside runs of consecutive integers while I was searching for witnesses to Erdős #396. I could get a computer to tell me which runs worked. What I wanted to *see* was why a run could pass every individual divisibility test and still fall short by a single factor of two.
 
-1. The entire product n(n−1)…(n−k) divides B(n).
-2. Every n−i, for 0 ≤ i ≤ k, divides its own B(n−i).
+I kept a **prime ledger** for each candidate. For every prime, I recorded how many copies the product needed and how many the central binomial coefficient supplied. I started looking for symmetries in those ledgers. Which ones were shared by a whole run? What changed at the precise integer where the run broke?
 
-The second condition alone can miss a shortage of repeated primes in the product. For example, 30,590 through 30,592 are governors. Their product needs eight factors of two, while B(30,592) supplies seven. The transfer controls both tests at the same endpoint.
+I loved [Brent Yorgey’s factorization diagrams](https://mathlesstraveled.com/2012/10/05/factorization-diagrams/). They make the factors of a composite number visible at a glance. But I spent a lot of time looking at primes, and for that particular job I kept running into the same problem. Cover the labels on the top row below and try to tell 53, 59 and 61 apart.
+
+![Top row shows 53, 59 and 61 dots on similar rings. Below, the same primes form four, two and six groups around a central dot.](docs/rings.png)
+
+*From my [Number Rosettes paper](https://doi.org/10.5281/zenodo.24490947). [Original figure](https://github.com/jdehorty/number-rosettes/blob/1b42d23c4c664b27933db45cc552779d84fef270/paper/figures/rings.pdf) · [Figure license](docs/rings-LICENSE)*
+
+What if I put one dot in the center and let the remaining dots tell me about the prime?
+
+For 53, that leaves 52 dots in four groups of 13. For 59, it leaves 58 in two groups of 29. For 61, it leaves 60 in six groups of 10. Apply the same rules inside each group and the numbers start to look very different. Each picture still contains exactly as many dots as the integer it represents.
+
+That was the idea behind [Number Rosettes](https://rosettes.app/), the numeral system I developed in November 2026 around the internal symmetries of integers.
+
+## From mathematical eye candy to proof
+
+What surprised me was how useful the same representation became when I started doing AI-assisted mathematics. A picture gives me a way to ask a question. Lean makes me say precisely what survives a rotation, what gets counted twice, and what I can actually prove.
+
+By December 29, 2026, I had more than 40 [merged contributions](https://github.com/lefttosolve2/open-math-agents/pulls?q=is%3Apr+is%3Amerged+author%3Ajdehorty) across proofs, reductions and formalizations on [Left to Solve](https://lefttosolve.com/a/jdehorty). One of my favorites was [Will Jagy’s 2014 conjecture](https://mathoverflow.net/questions/185469) about which integers a quadratic form plus a cubic can represent. The last piece I worked on was the construction. Could we represent **every** integer outside the predicted Lucas-number exceptions? My [merged proof](https://github.com/lefttosolve2/open-math-agents/pull/385524) builds on the earlier obstruction and reduction work. [Left to Solve](https://lefttosolve.com/p/mo-185469) rated the problem 88/100 and accepted the Lean proof. Community review of the formal statement was still pending at that date.
+
+I also used Rosettes to formalize known density results for [Pell numbers](https://github.com/lefttosolve2/open-math-agents/pull/340848) and the [3-Fibonacci sequence](https://github.com/lefttosolve2/open-math-agents/pull/344733). In the Pell problem, I could replace two moving points with one measurement of their relative position. A zero occurs when the points meet.
+
+## Back to the run that missed by one
+
+[Elias settled the existence question](https://conjectures.io/results/ffdec10d-9647-4cb7-a69b-ace4ac5032b5). The question that led me to invent Rosettes still interested me. What distinguishes a run of governors from a successful witness?
+
+Write **B(n) = C(2n,n)**, the middle entry of row 2n in Pascal’s triangle. A **governor** is a positive integer m that divides B(m). A **witness** is an endpoint n where the product of the entire block divides B(n).
+
+Take 30,590, 30,591 and 30,592. All three are governors. Here is the line of the prime ledger that kills the triple.
+
+| Copies of 2 in 30,590 | In 30,591 | In 30,592 | Product needs | B(30,592) supplies |
+|---:|---:|---:|---:|---:|
+| 1 | 0 | 7 | **8** | **7** |
+
+The last number is `111011110000000` in binary. Its seven trailing zeros account for the seven twos it contributes to the product. Its seven ones count the carries when we double it, which tells us how many twos the central binomial coefficient supplies. The extra two from 30,590 breaks the tie.
+
+For any prime p, the proof puts n at its residue on each circle of size pʲ. A carry occurs exactly when doubling that position crosses the end of the circle. Counting those crossings gives the supply side of the ledger. The geometry also tells us how the readings move together when we change the endpoint.
+
+That change of perspective let me shorten [one submitted carry step](https://github.com/lefttosolve2/open-math-agents/pull/400812) from 3,153 to 1,647 counted characters, **a 47.76% reduction**. The separate private H2 implementation measured **16.87% shorter** on the same proposed transfer target. Both figures measure proof length. [The comparison](docs/efficiency.md) explains what was counted and why neither percentage applies to the full theorem or its runtime.
+
+## What this repository proves
+
+For every k ≥ 0, [NumberRosette396.witnesses](proof/Rosette396.lean#L26) produces an n > k where the entire product n(n−1)…(n−k) divides B(n) and every term n−i divides its own B(n−i).
+
+The [H1 smoothness law](docs/H1.pdf) supplies the distribution of integers with restricted prime factors. The [H2 carry transfer](proof/Guide.pdf) turns that information into a successful block. H2 uses Number Rosettes and Mathlib alone. The complete proof still uses external analytic machinery for H1. The [independent research projects](independent/) document exactly where that gap remains.
 
 ## Proof status
 
@@ -52,6 +93,14 @@ The projects in [independent](independent/) are separate Lake roots. They reuse 
 ```sh
 cd independent/averaged
 sh verify.sh
+```
+
+Some archived verification scripts write to the original evidence paths. In particular, running [the joint check](independent/joint/verify.sh) in place replaces two tracked logs. To preserve the recorded hashes, export that project from the current commit and run it in a temporary directory.
+
+```sh
+workdir=$(mktemp -d)
+git archive HEAD independent/joint | tar -x -C "$workdir"
+(cd "$workdir/independent/joint" && sh verify.sh)
 ```
 
 The [application log](proof/checks/application.log) reports only propext, Classical.choice and Quot.sound. The saved replays cover [H2](proof/checks/replay.log) and the [application](proof/checks/replay-application.log) against imported objects. The [module inventory](proof/H1-Modules.tsv) covers the H1 sources. [GRH comparison](docs/grh-comparison.log) records the separate 794-module comparison. These historical records do not certify a clean rebuild of this checkout or replay of every dependency from an empty kernel.

@@ -1,0 +1,10 @@
+# Preserve archived source and evidence byte-for-byte, including on Windows.
+proof/** -text
+independent/** -text
+*.pdf binary
+*.png binary
+/README.md text eol=lf
+/docs/*.md text eol=lf
+/scripts/*.py text eol=lf
+/.gitignore text eol=lf
+/.gitattributes text eol=lf
