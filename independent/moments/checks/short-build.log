@@ -1,0 +1,5 @@
+'ShiftOne.fold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.expand_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.period_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.short_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.short_small' depends on axioms: [propext, Classical.choice, Quot.sound]

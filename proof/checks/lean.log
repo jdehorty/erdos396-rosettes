@@ -1,0 +1,59 @@
+'Core396.composite_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.count_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.h2_of_coreGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosettePacking.band_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosettePacking.Slots.lower_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosettePacking.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosettePacking.smooth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteWords.lower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteWords.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteWords.librarySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteWords.pairCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteWords.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteWords.clippedSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteWords.clippedMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.peel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.joint_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.actual_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.ring_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.ring_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.pair_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.gap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.sample_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.gap_of_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.overlap_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.repeat_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.deep_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.site_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.excess_of_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.from_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.selection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.excess_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.freq_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.pair_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.average_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.turn_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.ends_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.coreGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core396.rosetteH2' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Core396.Excess : Prop :=
+∀ (k L : ℕ),
+  2 ≤ L →
+    Core396.Law L →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∃ᶠ (X : ℕ) in Filter.atTop,
+            ↑(Core396.overlap k L X 0) +
+                ∑ i ∈ Finset.range (k + 1),
+                  (↑(Core396.losses k L X 0 i) - Core396.price L * ↑(Core396.sample k L X).card) ≤
+              ε * ↑X
+Core396.excess : Core396.Excess
+Core396.coreGap : Core396.CoreGap
+Core396.rosetteH2 : OMA.R_Erdos396_erdos_396_R3_H2_R2_H2_R1_H2_R2_H2_R1_H2_R2_H2_R1_H2_R2.H2

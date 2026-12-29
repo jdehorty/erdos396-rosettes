@@ -1,0 +1,10 @@
+totient and product checks: 67311
+X 10000 offsets (1,) pairs 75 signed mean 0.014188 max 0.102537
+X 10000 offsets (1, 2) pairs 75 signed mean 0.009859 max 0.050114
+X 10000 offsets (0,) pairs 75 signed mean 0.136843 max 0.137962
+X 100000 offsets (1,) pairs 75 signed mean 0.009678 max 0.025505
+X 100000 offsets (1, 2) pairs 75 signed mean 0.007746 max 0.022371
+X 100000 offsets (0,) pairs 75 signed mean 0.388310 max 0.394568
+X 1000000 offsets (1,) pairs 75 signed mean 0.007018 max 0.013748
+X 1000000 offsets (1, 2) pairs 75 signed mean 0.004883 max 0.008573
+X 1000000 offsets (0,) pairs 75 signed mean 0.370454 max 0.378094

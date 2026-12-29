@@ -1,0 +1,18 @@
+'ShiftOne.repulsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.narrow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.unique_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.thin_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.local_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.near_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.close_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.remove_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.far_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ShiftOne.FarUpper : Prop :=
+∀ (A B : ℕ),
+  0 < A →
+    ∀ (R δ : ℝ),
+      0 < δ →
+        ∃ P,
+          R < massP P ∧
+            (∀ q ∈ P, Nat.Prime q ∧ B < q) ∧
+              (∀ q ∈ P, ∀ r ∈ P, q % A = r % A) ∧ ∀ᶠ (X : ℕ) in atTop, farExcess X P ≤ δ * massP P ^ 2 * ↑X

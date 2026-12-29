@@ -1,0 +1,13 @@
+Exact H1 proposition f08e4df8dcd5630c09c484dd55e93e97505c64fe36260c984133ea6885e97784
+Exact full-interval proposition da3335a74490ec99d50f5d390b36f3af545ab5e18dee9962af47b16814281ced
+NumberRosette.Result
+  Local modules 4043 Lean source bytes 34419246
+  By namespace {'Chowla': 1101, 'Lib': 573, 'Main': 1, 'New': 219, 'NumberRosette': 21, 'OAI': 2111, 'PrimeCircle': 16, 'Statements': 1}
+Check396
+  Local modules 4050 Lean source bytes 34449816
+  By namespace {'Application': 1, 'Check396': 1, 'Chowla': 1101, 'Lib': 573, 'Main': 1, 'New': 219, 'NumberRosette': 24, 'OAI': 2111, 'PrimeCircle': 18, 'Statements': 1}
+Application.Apply
+  Local modules 4046 Lean source bytes 34613080
+  By namespace {'Application': 3, 'Chowla': 1101, 'Lib': 573, 'Main': 1, 'New': 219, 'NumberRosette': 21, 'OAI': 2111, 'PrimeCircle': 16, 'Statements': 1}
+Union 4052 local modules, excluding the Lean and Mathlib dependency trees
+Source scan passed

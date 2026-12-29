@@ -1,0 +1,9 @@
+132 scales X=49..180, six ordered slope pairs each, CRT versus direct checks passed.
+Fixed pool (3, 5, 7, 11, 13) L=2 N=X. J=floor(X / bit_length(X)^2).
+X, occupied, b*gap<=J, energy, diagonal, raw, correction (last four normalized by M^2 X)
+1024 766 1 +0.333610311 +0.279575384 +0.087361375 -0.033326448
+16384 14404 43 +0.298809271 +0.262339115 +0.053761020 -0.017290864
+262144 240818 929 +0.278852335 +0.257727303 +0.035192524 -0.014067491
+1048576 981496 3594 +0.271998810 +0.255630548 +0.028582930 -0.012214668
+Outside the size bound: X q r t p s key 1500 19 5 69 41 173 (2, 132)
+Outside the size bound: X q r t p s key 1500 19 5 77 61 193 (2, 132)

@@ -1,0 +1,3 @@
+Coupling with theta=.5: exact-density formulas evaluated numerically
+mass, first moment, log covariance, binary excess: 1.0 0.5 0 0.006936421744216381
+Cofactor checks: joint failures, second turn fits, two-seat tests: 38984 36439 179756

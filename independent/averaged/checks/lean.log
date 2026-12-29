@@ -1,0 +1,33 @@
+'RosetteSieve.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.smooth_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.state_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.h1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.single_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Pair.finite_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Pair.adjacent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Pair.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.all_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.typical_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.almost_every_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.common_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.weighted_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.almost_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosetteSieve.almost_affine (L A r : ℕ) {δ ε : ℝ} (hd : 0 < δ) (he : 0 < ε) :
+  ∀ᶠ (X : ℕ) in Filter.atTop,
+    ∀ (a : Fin r → ℕ),
+      (∀ (i : Fin r), 0 < a i ∧ a i ≤ A) →
+        ∀ (l u : ℕ),
+          u ≤ 2 * X →
+            ↑{v | δ * ↑X ≤ |RosetteSieve.discrepancy Finset.univ a (fun i => ↑(v i)) L X l u|}.card ≤ ε * ↑X ^ r
+RosetteSieve.Pair.adjacent_iff :
+  Filter.Tendsto (fun X => RosetteSieve.Pair.adjacent X / ↑X) Filter.atTop (nhds 0) ↔
+    Filter.Tendsto (fun X => (RosetteSieve.Pair.pairs X - RosetteSieve.Pair.B X ^ 2 / ↑X) / ↑X) Filter.atTop (nhds 0)
+RosetteSieve.h1_iff :
+  OMA.R_Erdos396_erdos_396_R3_H2_R2_H2_R1_H2_R2_H2_R1_H2_R2_H2_R1_H2_R2.H1 ↔ RosetteSieve.LongWheelLaw

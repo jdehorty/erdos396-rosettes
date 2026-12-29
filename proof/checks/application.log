@@ -1,0 +1,6 @@
+'NumberRosette396.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberRosette396.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberRosette396.erdos396' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumberRosette396.witnesses (k : ℕ) :
+  ∃ n, n.descFactorial (k + 1) ∣ n.centralBinom ∧ k < n ∧ ∀ i ≤ k, n - i ∣ (n - i).centralBinom
+NumberRosette396.erdos396 (k : ℕ) : ∃ n, n.descFactorial (k + 1) ∣ n.centralBinom

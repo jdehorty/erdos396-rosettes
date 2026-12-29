@@ -1,0 +1,110 @@
+'RosetteSieve.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.smooth_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.state_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.h1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.single_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Pair.finite_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Pair.adjacent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Pair.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.all_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.typical_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.almost_every_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.common_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.weighted_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.almost_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.common_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.shared_intercept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.pooled_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.pool_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.pool_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.typical_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.pool_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.almost_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+def RosetteSieve.Twin.PoolLaw : Prop :=
+∀ (L : ℕ),
+  2 ≤ L →
+    ∀ (S : Finset ℕ),
+      (∀ h ∈ S, 0 < h) →
+        ∀ (A B : ℕ),
+          0 < A →
+            ∀ (N : ℕ → ℕ),
+              (∀ᶠ (X : ℕ) in atTop, N X ≤ B * X) →
+                ∀ (R δ : ℝ),
+                  0 < δ →
+                    ∃ P,
+                      R < Core396.massP P ∧
+                        (∀ q ∈ P, Nat.Prime q ∧ B < q) ∧
+                          (∀ q ∈ P, ∀ r ∈ P, q % A = r % A) ∧
+                            ∀ᶠ (X : ℕ) in atTop, Twin.energy S P L X (N X) ≤ δ * Core396.massP P ^ 2 * ↑X
+RosetteSieve.Twin.pool_equivalence : LongWheelLaw ↔ Twin.PoolLaw
+RosetteSieve.Twin.almost_pool (k L A B : ℕ) (ha : 0 < A) (R : ℝ) {δ ε : ℝ} (hd : 0 < δ) (he : 0 < ε) :
+  ∃ P,
+    R < Core396.massP P ∧
+      (∀ q ∈ P, Nat.Prime q ∧ B < q) ∧
+        (∀ q ∈ P, ∀ r ∈ P, q % A = r % A) ∧
+          ∀ᶠ (X : ℕ) in atTop,
+            ∀ N ≤ B * X,
+              ↑(#{v | Function.Injective v ∧ δ * Core396.massP P ^ 2 * ↑X < Twin.energy (Twin.offsetsOf v) P L X N}) ≤
+                ε * ↑X ^ k
+'RosettePacking.band_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosettePacking.Slots.lower_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosettePacking.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosettePacking.smooth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.excluded_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosetteSieve.Twin.zero_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+def RosetteSieve.Twin.TwinUpper : Prop :=
+∀ (L : ℕ),
+  2 ≤ L →
+    ∀ (S : Finset ℕ),
+      (∀ h ∈ S, 0 < h) →
+        ∀ (A B : ℕ),
+          0 < A →
+            ∀ (R : ℝ),
+              ∃ P,
+                R < Core396.massP P ∧
+                  (∀ q ∈ P, Nat.Prime q ∧ B < q) ∧
+                    (∀ q ∈ P, ∀ r ∈ P, q % A = r % A) ∧
+                      ∀ q ∈ P,
+                        ∀ r ∈ P,
+                          q ≠ r →
+                            ∀ (u : ℕ → ℕ),
+                              (∀ᶠ (X : ℕ) in atTop, u X ≤ X) →
+                                ∀ (ε : ℝ),
+                                  0 < ε → ∀ᶠ (X : ℕ) in atTop, RosetteSieve.Twin.pairEx S L X q r (u X) ≤ ε * ↑X
+RosetteSieve.Twin.equivalence : RosetteSieve.LongWheelLaw ↔ RosetteSieve.Twin.TwinUpper
+RosetteSieve.Twin.simultaneous (L : ℕ) (P : Finset ℕ) (hp : ∀ q ∈ P, 0 < q) {δ ε : ℝ} (hd : 0 < δ) (he : 0 < ε) :
+  ∀ᶠ (X : ℕ) in atTop,
+    ↑(#({h ∈ range X | ∃ q ∈ P, ∃ r ∈ P, q ≠ r ∧ ∃ u ≤ X, δ * ↑X ≤ |RosetteSieve.Twin.pairEx {h} L X q r u|})) ≤ ε * ↑X
+'Det.count_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Det.short_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.signed_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.raw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.one_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.strip_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.pair_bound {q r : ℕ} (hr : r < q) (a d K X : ℕ) :
+  |∑ n ∈ range K,
+        Joint.readout (Joint.ribbon X q r d) (q * (a + d * n) + 1) *
+          Joint.readout (Joint.ribbon X q r d) (r * (a + d * n) + 1)| ≤
+    3 * log 4 ^ 2 * ↑X + 4 * ↑K * (1 + log ↑X)
+Joint.cancel {B : ℕ} {P : Finset ℕ} (hp : ∀ p ∈ P, B < p) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (X : ℕ) in atTop, ∀ N ≤ B * X, ∀ (J : ℕ), |Joint.correction X N P J| ≤ ε * ↑X
+Joint.strip_joint {B : ℕ} {P : Finset ℕ} (hp : ∀ p ∈ P, B < p) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (X : ℕ) in atTop,
+    ∀ N ≤ B * X, ∀ (J : ℕ) (k : ℝ), |k| ≤ 4 → |Det.signedTail X N P J - Joint.residue X N P J k| ≤ ε * ↑X

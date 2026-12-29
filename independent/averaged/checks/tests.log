@@ -1,0 +1,12 @@
+All X=1..150 passed direct prime-pair enumeration and the exact identity.
+X=100 B=54 pairs=28 smooth-pairs=19 rho=23/50 signed-error=-4871/2500 normalized=-0.01948400
+X=1000 B=566 pairs=311 smooth-pairs=178 rho=217/500 signed-error=-2541911/250000 normalized=-0.01016764
+X=10000 B=6284 pairs=3902 smooth-pairs=1333 rho=929/2500 signed-error=-298296959/6250000 normalized=-0.00477275
+X=100000 B=64181 pairs=40862 smooth-pairs=12499 rho=35819/100000 signed-error=-3308793099239/10000000000 normalized=-0.00330879
+X=1000000 B=655701 pairs=427751 smooth-pairs=116348 rho=344299/1000000 signed-error=-2193682859198599/1000000000000 normalized=-0.00219368
+Control: paired signs, unrelated to smoothness
+length 8 lag / length 5/8
+length 32 lag / length 17/32
+length 512 lag / length 257/512
+length 8192 lag / length 4097/8192
+length 131072 lag / length 65537/131072

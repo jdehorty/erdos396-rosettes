@@ -1,0 +1,3 @@
+'ShiftOne.empirical_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.only_long_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftOne.truncated_powers' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,20 @@
+name = "rows396"
+version = "0.1.0"
+defaultTargets = ["Local"]
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "LongWheel"
+[[lean_lib]]
+name = "Rows"
+[[lean_lib]]
+name = "Share"
+[[lean_lib]]
+name = "Certificate"
+[[lean_lib]]
+name = "Bands"
+[[lean_lib]]
+name = "Local"

@@ -1,0 +1,21 @@
+name = "rosette_far"
+version = "0.1.0"
+defaultTargets = ["ShiftOne", "GapStrip", "FarMoments", "ShortProduct", "LongProducts", "PoolTransfer", "Growing"]
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+[[lean_lib]]
+name = "ShiftOne"
+[[lean_lib]]
+name = "GapStrip"
+[[lean_lib]]
+name = "FarMoments"
+[[lean_lib]]
+name = "ShortProduct"
+[[lean_lib]]
+name = "LongProducts"
+[[lean_lib]]
+name = "PoolTransfer"
+[[lean_lib]]
+name = "Growing"

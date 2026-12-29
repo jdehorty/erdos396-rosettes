@@ -1,0 +1,5 @@
+Original ZIP SHA256 preserved: 0d9fce4455bcba0e858a40d39ce0cee23370bbc76dce191efc8051d29d93c1b2
+Unchanged source prefix: 208062 bytes
+ShiftOne 65 axiom reports, all standard; module kernel replay passed
+Adjacent 1 axiom reports, all standard; module kernel replay passed
+GapStrip 9 axiom reports, all standard; module kernel replay passed

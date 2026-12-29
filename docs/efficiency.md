@@ -1,0 +1,34 @@
+# Proof size and efficiency
+
+Two measured savings are available for matching targets. They concern different parts of the research. Neither measures full-proof compilation time.
+
+| Comparison | Earlier counted characters | Rosette counted characters | Saving | Status |
+|---|---:|---:|---:|---|
+| Shifted carry threshold | 3,153 | 1,647 | 1,506 (47.76%) | [Submitted PR #400812](https://github.com/lefttosolve2/open-math-agents/pull/400812) against [#75400](https://github.com/lefttosolve2/open-math-agents/pull/75400), open at review |
+| Proposed single-depth H2 transfer | 113,141 | 94,049 | 19,092 (16.87%) | Two private adaptations to the same proposed child. Only the earlier version has an accepted local venue verdict |
+
+The submitted change replaces the shifted carry argument on one step of proxical’s [reduction](https://github.com/lefttosolve2/open-math-agents/pull/72290). Cristian Frunze retains original proof credit. The [official checker run](https://github.com/lefttosolve2/open-math-agents/actions/runs/52437898766/job/162213407990) and the PR describe that file only. The step and the full theorem have different targets.
+
+For H2, the [venue length tool](https://github.com/lefttosolve2/open-math-agents/blob/7e862bfde694e03813c379030b984d981eda6aa3/tools/prooflen.py) excludes comments and whitespace under its Lean lexical rules. The two historical inputs have SHA-256 digests below. They are private diagnostic files outside this proof tree. The 94,049-character value applies to the adapter whose first import supplies the reduction definitions. The standalone RosetteExcess file includes those definitions. Its Lean 4.35 proof passed replay. The adapter passed lint on the staged target, and the 4.33.1 build failed before proof checking. The R2 child had no live venue listing at review.
+
+- Earlier H2, 190,618 bytes, `7382019db7ab431f493cce0fe14a7ab34140fadb354969aed83a5947cdf0e4cf`
+- Independent H2 adapter, 158,692 bytes, `31925df70a2afb9b8166e9a1f67bef7091c64ccf0e8df9f4fd57fc986ccefd25`
+
+## Complete theorem
+
+Run `python3 scripts/audit.py` from the repository root to reproduce the physical source counts below. Lines include comments and blanks. They exclude Mathlib, the Lean compiler and the separate exploratory projects.
+
+| Source | Modules | Lines |
+|---|---:|---:|
+| Final application | 1 | 44 |
+| Independent H2 | 1 | 3,760 |
+| NumberRosette | 21 | 1,975 |
+| PrimeCircle | 16 | 1,717 |
+| Chowla | 1,101 | 116,928 |
+| GRH | 794 | 112,827 |
+| Progressions | 2,111 | 469,324 |
+| **Total** | **4,045** | **706,575** |
+
+The final application and carry transfer occupy 3,804 lines. All 4,043 local modules behind H1 are included so the 44-line final application can be traced back to its assumptions. [Dai’s verification notes](https://github.com/Timony2008/erdos-727/blob/a5c2dfbca4469cabffe22538d72760ff7800abdf/README.md#L36-L56) report more than 112,000 lines in Elias’s upstream source for #396. Comparing that number directly to the 3,804-line subtotal would omit the entire analytic input to the Rosette proof.
+
+The evidence supports a shorter carry lemma and a more compact private H2 implementation. A whole-proof efficiency comparison would require matched source boundaries, compatible targets and equivalent build conditions. No end-to-end speedup, memory saving or shortest full proof has been established.
