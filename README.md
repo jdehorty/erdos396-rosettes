@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://rosettes.app/"><strong>Explore Rosettes</strong></a> &nbsp;·&nbsp;
-  <a href="proof/Rosette396.lean"><strong>Read the proof</strong></a> &nbsp;·&nbsp;
+  <a href="BeyondErdos396.lean"><strong>Read the proof</strong></a> &nbsp;·&nbsp;
   <a href="#the-first-100-trillion-integers"><strong>Survey</strong></a> &nbsp;·&nbsp;
   <a href="docs/descriptor.md"><strong>Open questions</strong></a> &nbsp;·&nbsp;
   <a href="docs/efficiency.md"><strong>Proof sizes</strong></a> &nbsp;·&nbsp;
@@ -18,7 +18,7 @@
 
 [Erdős Problem #396](https://www.erdosproblems.com/396) was recently resolved by [Elias](https://conjectures.io/results/ffdec10d-9647-4cb7-a69b-ace4ac5032b5) ([proof summary](https://erdosproblems.ai/wiki/library/factorials_binomials/elias_2026_erdos_problem_396)). The part that caught my attention was how Elias produced arbitrarily long runs of consecutive governors and controlled the endpoint at the small primes. That was the missing step in my own approach.
 
-I’ve been working on a Lean 4 proof through [Number Rosettes](https://rosettes.app/), a numeral system I invented while trying to understand the internal structure of those runs. The [complete proof](proof/Rosette396.lean) uses an analytic smoothness theorem. I’ve formalized the [carry transfer](proof/RosetteExcess.lean#L3744) using Mathlib alone. The [remaining challenge](docs/descriptor.md) is to do the same for smoothness at prescribed offsets. The averaged result allows a small set of exceptions, and that set could still include the pair $n,n+1$ at every scale.
+I’ve been working on a Lean 4 proof through [Number Rosettes](https://rosettes.app/), a numeral system I invented while trying to understand the internal structure of those runs. The [complete proof](BeyondErdos396.lean) uses an analytic smoothness theorem. I’ve formalized the [carry transfer](proof/RosetteExcess.lean#L3744) using Mathlib alone. The [remaining challenge](docs/descriptor.md) is to do the same for smoothness at prescribed offsets. The averaged result allows a small set of exceptions, and that set could still include the pair $n,n+1$ at every scale.
 
 With existence settled, two questions from my experiments still fascinate me. **How often do these runs continue? And why does the Fibonacci sequence appear when they fail?**
 
@@ -132,7 +132,9 @@ For any prime p, the proof puts n at its residue on each circle of size pʲ. A c
 
 ## What this repository proves
 
-For every k ≥ 0, [NumberRosette396.witnesses](proof/Rosette396.lean#L26) produces an n > k where the entire product n(n−1)…(n−k) divides B(n) and every term n−i divides its own B(n−i).
+[**Read the complete proof in one Lean file**](BeyondErdos396.lean). Start with the [smoothness theorem](BeyondErdos396.lean#L46), follow the [carry transfer](BeyondErdos396.lean#L3807), or skip to the [final deduction](BeyondErdos396.lean#L3850). The file imports Mathlib and three analytic modules whose sources and dependencies are in [proof/](proof/). The separate research projects are optional.
+
+For every k ≥ 0, [NumberRosette396.witnesses](BeyondErdos396.lean#L3850) produces an n > k where the entire product n(n−1)…(n−k) divides B(n) and every term n−i divides its own B(n−i).
 
 The [H1 smoothness law](docs/H1.pdf) supplies the distribution of integers with restricted prime factors. The [H2 carry transfer](proof/Guide.pdf) turns that information into a successful block. H2 uses Number Rosettes and Mathlib alone. The complete proof still uses external analytic machinery for H1. The [independent research projects](independent/) document exactly where that gap remains.
 
@@ -156,7 +158,7 @@ The [standalone carry transfer](proof/RosetteExcess.lean) is 3,760 lines of Lean
 | H2 transfer | Proved | Yes | [rosetteH2](proof/RosetteExcess.lean#L3744) |
 | H1 smoothness law | Proved | No | [smooth_affine](proof/NumberRosette/Result.lean#L30) |
 | Averaged H1 | Proved | Yes | [almost_affine](independent/averaged/RosetteAffine.lean#L2448) |
-| Complete Erdős 396 theorem | Proved | No | [erdos396](proof/Rosette396.lean#L34) |
+| Complete Erdős 396 theorem | Proved | No | [erdos396](BeyondErdos396.lean#L3858) |
 | Exact geometric frequency law | Open | Open | [Separate conjecture](docs/descriptor.md#frequency) |
 
 ## Reproduce the work
@@ -166,11 +168,22 @@ The [proof directory](proof/) contains the complete source package, including th
 Run the offline integrity audit from the repository root with Python 3.11 or later.
 
 ```sh
+python3 scripts/assemble.py --check
 python3 scripts/audit.py
 python3 scripts/check_examples.py
 ```
 
-To build the theorem and replay its two final modules against their imports, run the supplied script in a working copy. The script fetches dependencies if needed.
+To build the single proof from the repository root and replay it against its imports, use the pinned toolchain through Elan.
+
+```sh
+lake exe cache get
+lake build BeyondErdos396
+lake env lean scripts/Replay.lean
+```
+
+The root project builds the combined proof by default. [The assembly script](scripts/assemble.py) reproduces it from the three archived entry modules. The script makes the empty-interval base case of [the telescoping sum](BeyondErdos396.lean#L2689) explicit because the combined imports change how Lean simplifies it. Run `python3 scripts/assemble.py` to regenerate the file. The combined proof declares the same theorems, so keep the two builds separate.
+
+To reproduce the original modular build instead, use the archived project.
 
 ```sh
 cd proof
@@ -191,6 +204,8 @@ workdir=$(mktemp -d)
 git archive HEAD independent/joint | tar -x -C "$workdir"
 (cd "$workdir/independent/joint" && sh verify.sh)
 ```
+
+The [combined proof](BeyondErdos396.lean) compiled with Lean 4.35.0 on December 29, 2026. Its [52 axiom reports](docs/combined-lean.log) and [kernel replay](docs/combined-replay.log) cover the combined file against existing imports. The 4,042 supporting Lean sources matched the prepared dependency tree byte for byte. This check reused compiled dependencies.
 
 The [application log](proof/checks/application.log) reports only propext, Classical.choice and Quot.sound. The saved replays cover [H2](proof/checks/replay.log) and the [application](proof/checks/replay-application.log) against imported objects. The [module inventory](proof/H1-Modules.tsv) covers the H1 sources. [GRH comparison](docs/grh-comparison.log) records the separate 794-module comparison. These historical records do not certify a clean rebuild of this checkout or replay of every dependency from an empty kernel.
 

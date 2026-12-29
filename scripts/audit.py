@@ -2,6 +2,8 @@
 import csv
 from collections import Counter
 import hashlib
+import json
+import os
 from pathlib import Path
 import re
 import tomllib
@@ -37,7 +39,14 @@ for folder in [proof, *sorted((root / 'independent').iterdir())]:
 
 paths = {}
 stats = Counter()
-for path in proof.rglob('*.lean'):
+def sources(folder):
+    for directory, children, files in os.walk(folder):
+        children[:] = [child for child in children if child != '.lake']
+        for name in files:
+            if name.endswith('.lean'):
+                yield Path(directory) / name
+
+for path in sources(proof):
     rel=path.relative_to(proof)
     parts=rel.parts
     start={'GRH':2,'Progressions':1}.get(parts[0],0)
@@ -75,3 +84,15 @@ for page in [root/'README.md', *sorted((root/'docs').glob('*.md'))]:
         require(path.is_file() or (base.endswith("/") and path.is_dir()),path)
         if loc.startswith('L') and loc[1:].isdigit():
             require(int(loc[1:])<=len(path.read_bytes().splitlines()),target)
+
+# The combined project reuses the exact same package revisions as the archive.
+require((root/'lean-toolchain').read_bytes() == (proof/'lean-toolchain').read_bytes(), 'toolchain')
+archived = json.loads((proof/'lake-manifest.json').read_text())
+archived['name'] = 'beyond_erdos396'
+for dependency in archived['packages']:
+    if dependency['type'] == 'path':
+        dependency['dir'] = 'proof/' + dependency['dir']
+require(archived == json.loads((root/'lake-manifest.json').read_text()), 'root dependency lock')
+root_config = tomllib.loads((root/'lakefile.toml').read_text())
+require(root_config['defaultTargets'] == ['BeyondErdos396'], 'root target')
+print('Combined target and dependency lock verified')

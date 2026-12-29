@@ -18,6 +18,8 @@ The submitted step can be reproduced by running the linked counter on the [origi
 
 ## Complete theorem
 
+The [single-file presentation](../BeyondErdos396.lean) combines the H1 conclusion, H2 and final application. Its supporting analytic imports still count. It replaces three source modules when built, so adding it to the archived totals would double-count those declarations.
+
 Run `python3 scripts/audit.py` from the repository root to reproduce the physical source counts below. Lines include comments and blanks. They exclude Mathlib, the Lean compiler and the separate exploratory projects.
 
 | Source | Modules | Lines |

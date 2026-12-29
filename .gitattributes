@@ -8,3 +8,5 @@ independent/** -text
 /scripts/*.py text eol=lf
 /.gitignore text eol=lf
 /.gitattributes text eol=lf
+/BeyondErdos396.lean text eol=lf
+/scripts/*.lean text eol=lf

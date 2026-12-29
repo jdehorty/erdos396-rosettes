@@ -1,0 +1,32 @@
+name = "beyond_erdos396"
+version = "1.0.0"
+defaultTargets = ["BeyondErdos396"]
+fixedToolchain = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "GRH"
+path = "proof/GRH"
+
+[[require]]
+name = "ordinary_chowla"
+path = "proof/Progressions"
+
+[[lean_lib]]
+name = "Chowla"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NumberRosette"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PrimeCircle"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "BeyondErdos396"
